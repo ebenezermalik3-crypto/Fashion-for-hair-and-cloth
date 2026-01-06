@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin — Products</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin {
+            padding: 24px;
+            max-width: 900px;
+            margin: 0 auto
+        }
+        
+        .admin .row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px
+        }
+        
+        .preview {
+            border: 1px solid #eee;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff
+        }
+        
+        textarea {
+            width: 100%;
+            height: 220px;
+            font-family: monospace
+        }
+        
+        .small {
+            font-size: 13px;
+            color: #556
+        }
+        
+        .danger {
+            color: #b33
+        }
+    </style>
+</head>
+
+<body>
+    <header id="header" class="site-header">
+        <a class="logo" href="index.html"><img src="images/2c0969e4f5111433793eb0fd569754e4.jpg" alt="Radiance Hair Lounge logo" width="48" height="48"></a>
+        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar">☰</button>
+        <nav>
+            <ul id="navbar" class="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="admin">
+        <h2>Admin — Manage Products (client-only)</h2>
+        <p class="small">You can upload a <code>products.json</code> file and save it to localStorage so the site uses it immediately. To persist on a server, provide an upload endpoint below and click "Upload to server".</p>
+
+        <div class="row">
+            <label for="file">Choose JSON file</label>
+            <input id="file" type="file" accept="application/json" />
+            <button id="loadFile">Load</button>
+            <button id="clearLocal">Clear local override</button>
+        </div>
+
+        <div class="row">
+            <label for="endpoint">Optional server upload endpoint (POST)</label>
+            <input id="endpoint" style="flex:1" placeholder="https://example.com/upload-products" />
+            <button id="uploadServer">Upload to server</button>
+        </div>
+
+        <h3>Preview / Edit</h3>
+        <div class="preview">
+            <textarea id="jsonText" placeholder='Paste or load products.json here'></textarea>
+            <div style="margin-top:8px;display:flex;gap:8px">
+                <button id="saveLocal">Save to localStorage</button>
+                <button id="applyNow">Apply to page</button>
+                <button id="download">Download products.json</button>
+                <button id="validate">Validate</button>
+                <div id="status" style="margin-left:auto"></div>
+            </div>
+        </div>
+
+        <h3>Current products (from active source)</h3>
+        <div id="currentProducts" class="preview"></div>
+
+        <p class="small">Notes: this UI only stores data in your browser unless you provide a server endpoint. Clearing browser storage (or using another browser) removes the override.</p>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // admin UI logic
+        const file = document.getElementById('file');
+        const loadFile = document.getElementById('loadFile');
+        const jsonText = document.getElementById('jsonText');
+        const saveLocal = document.getElementById('saveLocal');
+        const applyNow = document.getElementById('applyNow');
+        const downloadBtn = document.getElementById('download');
+        const validateBtn = document.getElementById('validate');
+        const status = document.getElementById('status');
+        const current = document.getElementById('currentProducts');
+        const clearLocal = document.getElementById('clearLocal');
+        const endpoint = document.getElementById('endpoint');
+        const uploadServer = document.getElementById('uploadServer');
+
+        function setStatus(msg, isError) {
+            status.textContent = msg;
+            status.style.color = isError ? '#b33' : '#2a6';
+        }
+
+        function showCurrent() {
+            try {
+                const p = window.ffhc && window.ffhc.PRODUCTS ? window.ffhc.PRODUCTS : [];
+                current.innerHTML = '<pre>' + JSON.stringify(p, null, 2) + '</pre>';
+            } catch (e) {
+                current.textContent = 'Unable to load current products';
+            }
+        }
+
+        loadFile.addEventListener('click', () => {
+            if (!file.files || file.files.length === 0) {
+                setStatus('Choose a file first', true);
+                return;
+            }
+            const f = file.files[0];
+            const reader = new FileReader();
+            reader.onload = () => {
+                jsonText.value = reader.result;
+                setStatus('File loaded', false);
+            };
+            reader.onerror = () => setStatus('Failed to read file', true);
+            reader.readAsText(f);
+        });
+
+        validateBtn.addEventListener('click', () => {
+            try {
+                const data = JSON.parse(jsonText.value);
+                if (!Array.isArray(data)) throw new Error('Top-level JSON must be an array');
+                const invalid = data.filter(p => !p || !p.id || !p.name || typeof p.price !== 'number');
+                if (invalid.length) setStatus('Validation failed: some items missing id/name/price', true);
+                else setStatus('Valid products.json', false);
+            } catch (e) {
+                setStatus('Invalid JSON: ' + e.message, true);
+            }
+        });
+
+        saveLocal.addEventListener('click', () => {
+            try {
+                const data = JSON.parse(jsonText.value);
+                if (!Array.isArray(data)) throw new Error('Top-level JSON must be an array');
+                localStorage.setItem('ffhc_products', JSON.stringify(data));
+                setStatus('Saved to localStorage', false);
+                if (window.ffhc && window.ffhc.reloadProducts) window.ffhc.reloadProducts();
+                showCurrent();
+            } catch (e) {
+                setStatus('Save failed: ' + e.message, true);
+            }
+        });
+
+        applyNow.addEventListener('click', () => {
+            try {
+                const data = JSON.parse(jsonText.value);
+                if (!Array.isArray(data)) throw new Error('Top-level JSON must be an array');
+                // apply without saving: use ffhc.setLocalProducts then reload
+                if (window.ffhc && window.ffhc.setLocalProducts) {
+                    window.ffhc.setLocalProducts(data);
+                    window.ffhc.reloadProducts();
+                    setStatus('Applied to page (local override)', false);
+                    showCurrent();
+                } else setStatus('ffhc API not available', true);
+            } catch (e) {
+                setStatus('Apply failed: ' + e.message, true);
+            }
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            try {
+                const data = JSON.parse(jsonText.value || '[]');
+                const blob = new Blob([JSON.stringify(data, null, 2)], {
+                    type: 'application/json'
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'products.json';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                setStatus('Download started', false);
+            } catch (e) {
+                setStatus('Download failed: ' + e.message, true);
+            }
+        });
+
+        clearLocal.addEventListener('click', () => {
+            localStorage.removeItem('ffhc_products');
+            if (window.ffhc && window.ffhc.clearLocalProducts) window.ffhc.clearLocalProducts();
+            if (window.ffhc && window.ffhc.reloadProducts) window.ffhc.reloadProducts();
+            setStatus('Local override cleared', false);
+            showCurrent();
+        });
+
+        uploadServer.addEventListener('click', async() => {
+            const url = endpoint.value.trim();
+            if (!url) {
+                setStatus('Enter an endpoint URL first', true);
+                return;
+            }
+            try {
+                const data = JSON.parse(jsonText.value || '[]');
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                const txt = await res.text();
+                if (res.ok) setStatus('Uploaded to server (response: ' + res.status + ')', false);
+                else setStatus('Server returned ' + res.status + ': ' + txt, true);
+            } catch (e) {
+                setStatus('Upload failed: ' + e.message, true);
+            }
+        });
+
+        // initial
+        document.addEventListener('DOMContentLoaded', () => {
+            showCurrent();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

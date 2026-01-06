@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <!-- main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Hero-specific styles kept local to the page */
+        
+        .hero-landing {
+            padding: 48px 32px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            border-radius: 12px;
+            text-align: left
+        }
+        
+        .hero-landing .title {
+            font-size: 36px;
+            margin: 0 0 8px
+        }
+        
+        .hero-landing p {
+            margin: 0 0 16px;
+            color: rgba(255, 255, 255, 0.9)
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 28px
+        }
+        
+        .header .brand {
+            font-weight: 700;
+            font-size: 20px
+        }
+        
+        .nav a {
+            margin-left: 14px;
+            text-decoration: none;
+            color: #222;
+            font-weight: 600
+        }
+        
+        .featured-section {
+            padding: 40px 28px
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // Redirect to login.html if not logged in
+        if (!localStorage.getItem('ffhc_logged_in')) {
+            if (!window.location.pathname.endsWith('login.html')) {
+                window.location.replace('login.html');
+            }
+        }
+
+        // Show logout link if logged in, handle logout
+        document.addEventListener('DOMContentLoaded', function() {
+            var logout = document.getElementById('logout-link');
+            if (logout && localStorage.getItem('ffhc_logged_in')) {
+                logout.style.display = '';
+                logout.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('ffhc_logged_in');
+                    window.location.replace('login.html');
+                });
+            }
+        });
+    </script>
+    <header id="header" class="site-header">
+        <a class="logo" href="index.html"><img src="images/2c0969e4f5111433793eb0fd569754e4.jpg" alt="Radiance Hair Lounge logo" width="48" height="48"></a>
+        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar" onclick="toggleMenu()">☰</button>
+        <nav>
+            <ul id="navbar" class="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+                <li><a href="admin.html">Admin</a></li>
+                <li><a href="#" id="logout-link" style="display:none">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-landing professional-hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="title">Radiance Hair Lounge</h1>
+                    <p class="subtitle">Experience luxury hair care and fashion, crafted for your unique style.</p>
+                    <a href="shop.html" class="cta-btn">Shop Now</a>
+                </div>
+                <div class="hero-image">
+                    <img src="images/2c0969e4f5111433793eb0fd569754e4.jpg" alt="promo" class="promo-img" />
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonial-list">
+                <div class="testimonial">
+                    <p>“Absolutely the best hair experience I’ve ever had. My hair has never looked better!”</p>
+                    <span>- Ada, Lagos</span>
+                </div>
+                <div class="testimonial">
+                    <p>“Great service, beautiful products, and a welcoming atmosphere. Highly recommended!”</p>
+                    <span>- Chinedu, Abuja</span>
+                </div>
+                <div class="testimonial">
+                    <p>“I love the attention to detail and the quality of the hair bundles. Will shop again!”</p>
+                    <span>- Ifeoma, Port Harcourt</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding:24px 28px;border-top:1px solid #eee;margin-top:40px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+            <div>&copy; 2025 Radiance Hair Lounge </div>
+
+        </div>
+    </footer>
+
+    <!-- include shared script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

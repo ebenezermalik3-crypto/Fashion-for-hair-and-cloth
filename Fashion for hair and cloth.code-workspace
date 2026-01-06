@@ -1,0 +1,15 @@
+{
+    "folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../backend"
+		}
+	],
+    "settings": {
+        "codium.codeCompletion.enable": true,
+        "liveServer.settings.multiRootWorkspaceName": "Fashion for hair and cloth",
+        "liveServer.settings.port": 5502
+    }
+}

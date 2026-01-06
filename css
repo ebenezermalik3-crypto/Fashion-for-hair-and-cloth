@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shop — Fashion for Hair & Cloth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="header" class="site-header">
+        <a class="logo" href="index.html"><img src="images/2c0969e4f5111433793eb0fd569754e4.jpg" alt="Radiance Hair Lounge logo" width="48" height="48"></a>
+        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar">☰</button>
+        <nav>
+            <ul id="navbar" class="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="product.html">Products</a></li>
+                <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-landing" style="margin:18px">
+        <div style="display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <div style="flex:1;min-width:260px">
+                <h1 class="title">Shop Our Hair Collections</h1>
+                <p>Explore premium hair bundles, extensions and styling kits curated for every look.</p>
+            </div>
+            <div style="width:320px;min-width:180px">
+                <img src="images/2c0969e4f5111433793eb0fd569754e4.jpg" alt="promo" class="promo-img" />
+            </div>
+        </div>
+    </section>
+
+    <main class="section-p1">
+        <h2>Shop</h2>
+        <div id="product-grid" class="product-grid"></div>
+    </main>
+    <section class="products">
+        <div class="product-card">
+            <img src="images/6b1d8c16823edfb46e44973716b46859.jpg" alt="Hair Product 1">
+            <h3>Silky Straight Hair Bundle</h3>
+            <p>$79.99</p>
+        </div>
+        <div class="product-card">
+            <img src="images/a9faac653e1bd321811f770a492e086a.jpg" alt="Hair Product 1">
+            <h3>Silky Straight Hair Bundle</h3>
+            <p>$79.99</p>
+        </div>
+        <div class="product-card">
+            <img src="images/6b1d8c16823edfb46e44973716b46859.jpg" alt="Hair Product 1">
+            <h3>Silky Straight Hair Bundle</h3>
+            <p>$79.99</p>
+        </div>
+        <div class="product-card">
+            <img src="images/6b1d8c16823edfb46e44973716b46859.jpg" alt="Hair Product 1">
+            <h3>Silky Straight Hair Bundle</h3>
+            <p>$79.99</p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</ht <header id="header" class="site-header">
+<a class="logo" href="index.html"><img src="images/2c0969e4f5111433793eb0fd569754e4.jpg" alt="Radiance Hair Lounge logo" width="48" height="48"></a>
+<button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar" onclick="toggleMenu()">☰</button>
+<nav>
+    <ul id="navbar" class="navbar">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</nav>
+</header>
+
+<main>
+    <section class="hero-landing">
+        <div style="display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <div style="flex:1;min-width:260px">
+                <h1 class="title">Radiance Hair Lounge</h1>
+                <p>Your hair deserves precision care—because healthy shine is always in style</p>
+                <p><a href="shop.html" style="background:#088178;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none">Shop Now</a></p>
+            </div>
+            <div style="width:360px;min-width:220px">
+                <!-- small visual or promo -->
+                <img src="images/2c0969e4f5111433793eb0fd569754e4.jpg" alt="promo" class="promo-img" />
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section">
+        <h2>Featured Products</h2>
+        <!-- script.js will render product cards into this container -->
+        <div id="product-grid" class="product-grid"></div>
+    </section>
+</main>
+
+<footer style="padding:24px 28px;border-top:1px solid #eee;margin-top:40px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div>&copy; 2025 Radiance Hair Lounge </div>

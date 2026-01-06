@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Shop — Fashion for Hair & Cloth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="header" class="site-header">
+        <a class="logo" href="index.html"><img src="images/2c0969e4f5111433793eb0fd569754e4.jpg" alt="Radiance Hair Lounge logo" width="48" height="48"></a>
+        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navbar">☰</button>
+        <nav>
+            <ul id="navbar" class="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html">Cart <span id="cart-count">0</span></a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-landing" style="margin:18px">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="title">Shop Our Hair Collections</h1>
+                <p class="subtitle">Explore premium hair bundles, extensions, and styling kits curated for every look.</p>
+            </div>
+            <div class="hero-image">
+                <img src="images/2c0969e4f5111433793eb0fd569754e4.jpg" alt="promo" class="promo-img" />
+            </div>
+        </div>
+    </section>
+
+    <main class="section-p1">
+        <div class="shop-header">
+            <h2>Shop</h2>
+            <div class="filter-bar">
+                <input type="text" id="search-products" placeholder="Search products..." />
+                <select id="sort-products">
+                    <option value="default">Sort By</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+        <div id="product-grid" class="product-grid"></div>
+    </main>
+
+
+    <script src="script.js">
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FFHC Unit Tests</title>
+  <link rel="stylesheet" href="https://unpkg.com/mocha/mocha.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <div id="mocha"></div>
+  <div id="fixtures" style="display:none">
+    <header>
+      <span id="cart-count"></span>
+      <nav id="navbar" class="nav">
+        <a href="index.html" id="lnk-index">Home</a>
+        <a href="shop.html" id="lnk-shop">Shop</a>
+      </nav>
+    </header>
+    <main>
+      <div id="product-grid"></div>
+      <div id="cart-root"></div>
+      <div id="product-root"></div>
+    </main>
+  </div>
+
+  <!-- App under test -->
+  <script src="../script.js"></script>
+
+  <!-- Test libs -->
+  <script src="https://unpkg.com/mocha/mocha.js"></script>
+  <script src="https://unpkg.com/chai/chai.js"></script>
+  <script src="https://unpkg.com/sinon/pkg/sinon.js"></script>
+  <script>mocha.setup('bdd');</script>
+
+  <!-- Specs -->
+  <script src="./ffhc.spec.js"></script>
+
+  <script>
+    mocha.run();
+  </script>
+</body>
+</html>
